@@ -79,7 +79,7 @@
   /* ink-textured display text: strokes carry faint sumi tonal variation.
      Guarded so unsupported browsers keep solid ink. Excludes dark sections. */
   @supports (-webkit-background-clip:text){
-    h1,.principles h2,.schedule h2,#coach h2,.book h2,.faq h2{
+    h1,.principles h2,.schedule h2,#coach h2,.book h2,.faq h2,.findus h2{
       background-image:var(--ink-tex);
       -webkit-background-clip:text;
       background-clip:text;
@@ -93,7 +93,7 @@
     }
     /* Chromium drops glyph rasters when clip-to-text elements animate
        (transform/opacity layers). Ink headings therefore never animate. */
-    h1.reveal,.principles h2.reveal,.schedule h2.reveal,#coach h2.reveal,.book h2.reveal,.faq h2.reveal{
+    h1.reveal,.principles h2.reveal,.schedule h2.reveal,#coach h2.reveal,.book h2.reveal,.faq h2.reveal,.findus h2.reveal{
       opacity:1;
       transform:none;
       transition:none;
@@ -457,6 +457,24 @@
     text-transform:uppercase;color:var(--mute);
   }
 
+  /* ---------- find us ---------- */
+  .findus{border-top:1px solid var(--rule)}
+  .map-frame{
+    border:1px solid var(--rule);
+    background:var(--paper-deep);
+  }
+  .map-frame iframe{
+    display:block;width:100%;height:320px;border:0;
+    filter:grayscale(1) sepia(.12);
+  }
+  .map-actions{margin-top:22px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  .map-addr{
+    font-family:var(--serif);font-weight:700;font-size:1.1rem;
+    color:var(--ink);text-decoration:none;
+    border-bottom:2px solid var(--vermilion);
+  }
+  .map-note{font-size:.75rem;color:var(--mute);letter-spacing:.04em}
+
   /* ---------- footer ---------- */
   .site-foot{
     background:var(--ink);
@@ -801,6 +819,25 @@
     </div>
   </section>
 
+  <!-- ============ FIND US ============ -->
+  <section class="findus" id="findus">
+    <div class="wrap">
+      <p class="sec-label">07 / Find Us</p>
+      <h2 class="reveal">Come see the mats.</h2>
+      <div class="map-frame reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=Kaizen%20Jiu%20Jitsu%20Academy%201842%20W%20Lincoln%20Ave%20Anaheim%20CA%2092801&z=15&output=embed"
+          title="Map to Kaizen Jiu Jitsu Academy, 1842 W Lincoln Ave, Anaheim"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="map-actions reveal">
+        <!-- dir-link hrefs default to Google Maps; script swaps to Apple Maps on Apple devices -->
+        <a class="map-addr dir-link" href="https://www.google.com/maps/dir/?api=1&destination=Kaizen+Jiu+Jitsu+Academy+1842+W+Lincoln+Ave+Anaheim+CA+92801" target="_blank" rel="noopener">1842 W Lincoln Ave, Anaheim, CA 92801</a>
+        <span class="map-note">Tap the address for directions in your maps app</span>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -809,7 +846,7 @@
     <div>
       <p class="foot-brand">改 Kaizen Jiu Jitsu Academy</p>
       <p class="foot-label">Location</p>
-      <p><a href="https://maps.google.com/?q=Kaizen+Jiu+Jitsu+Academy+1842+W+Lincoln+Ave+Anaheim+CA+92801" target="_blank" rel="noopener">1842 W Lincoln Ave<br>Anaheim, CA 92801</a><br>
+      <p><a class="dir-link" href="https://www.google.com/maps/dir/?api=1&destination=Kaizen+Jiu+Jitsu+Academy+1842+W+Lincoln+Ave+Anaheim+CA+92801" target="_blank" rel="noopener">1842 W Lincoln Ave<br>Anaheim, CA 92801</a><br>
       <a href="tel:+17146401210">(714) 640-1210</a></p>
     </div>
     <div>
@@ -843,6 +880,15 @@
   var numEl = document.getElementById("coach-number-display");
   numEl.textContent = COACH_PHONE;
   numEl.href = "sms:" + COACH_PHONE;
+
+  /* ---------- smart directions: Apple Maps on Apple devices ---------- */
+  var isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isApple) {
+    var appleMaps = "https://maps.apple.com/?daddr=1842%20W%20Lincoln%20Ave%2C%20Anaheim%2C%20CA%2092801";
+    var dirLinks = document.querySelectorAll(".dir-link");
+    for (var d = 0; d < dirLinks.length; d++) dirLinks[d].href = appleMaps;
+  }
 
   /* ---------- scroll reveals ---------- */
   var reveals = document.querySelectorAll(".reveal");
